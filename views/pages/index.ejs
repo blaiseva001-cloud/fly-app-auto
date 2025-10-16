@@ -1,0 +1,215 @@
+<div class="min-h-screen bg-white">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-white py-16 lg:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f0f9f8] text-[#5fb6b1] text-sm font-medium">
+                            <i data-lucide="zap" class="h-4 w-4"></i>
+                            AI-Powered Automation
+                        </div>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900">
+                        Stop Chasing Leads.
+                        <span class="text-[#5fb6b1] block">Start Getting Clients.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 leading-relaxed max-w-xl">
+                        Get a complete CRM + email automation system built for you —
+                        <strong> 100% free</strong>. Never miss another lead while focusing on what you do best.
+                    </p>
+
+                    <!-- Feature Grid -->
+                    <div class="grid grid-cols-2 gap-4 my-8">
+                        <% features.forEach((feature, index) => { %>
+                        <div class="flex items-center gap-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-[#f0f9f8] rounded-lg flex items-center justify-center">
+                                <i data-lucide="<%= feature.icon %>" class="text-[#5fb6b1] h-4 w-4"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900 text-sm"><%= feature.title %></div>
+                                <div class="text-xs text-gray-500"><%= feature.description %></div>
+                            </div>
+                        </div>
+                        <% }); %>
+                    </div>
+
+                    <div class="space-y-4">
+                        <a href="/booking" class="group w-full sm:w-auto inline-flex items-center gap-3 px-8 py-6 rounded-xl bg-[#5fb6b1] text-white font-semibold text-base shadow-lg hover:shadow-xl hover:bg-[#53a5a0] transition-all duration-300">
+                            Claim Free Automation Setup
+                            <i data-lucide="arrow-right" class="h-5 w-5 group-hover:translate-x-1.5 transition-transform"></i>
+                        </a>
+                        <p class="text-sm text-gray-500 flex items-center gap-2">
+                            <i data-lucide="shield" class="h-4 w-4"></i>
+                            Only 7 free spots available this week
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-lg aspect-[4/5]">
+                        <img src="/public/images/hiro.webp" alt="Automation System Preview" class="absolute top-0 left-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain & Solution Section -->
+    <section class="py-16 lg:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    The Problem → The Solution
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Common challenges coaches face, and how automation solves them 
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <% painPoints.forEach((point, index) => { %>
+                <div class="h-full bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300">
+                    <div class="space-y-4">
+                        <!-- Problem -->
+                        <div class="flex items-center gap-3 pb-4 border-b border-gray-100">
+                            <div class="flex-shrink-0">
+                                <i data-lucide="<%= point.painIcon %>" class="h-6 w-6 text-red-400"></i>
+                            </div>
+                            <p class="font-medium text-gray-900 text-left"><%= point.painText %></p>
+                        </div>
+
+                        <!-- Solution -->
+                        <div class="flex items-center gap-3">
+                            <div class="flex-shrink-0">
+                                <i data-lucide="<%= point.solutionIcon %>" class="h-6 w-6 text-[#5fb6b1]"></i>
+                            </div>
+                            <p class="font-semibold text-[#5fb6b1] text-left"><%= point.solutionText %></p>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="bg-white py-16 lg:py-24 overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    Trusted by Coaches Worldwide
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    See how automation transformed their businesses
+                </p>
+            </div>
+
+            <div class="relative w-full max-w-4xl mx-auto">
+                <div class="overflow-hidden">
+                    <div class="flex space-x-6" id="testimonial-container">
+                        <% testimonials.forEach((testimonial, index) => { %>
+                        <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 p-4">
+                            <div class="h-full bg-white border border-gray-200 rounded-2xl p-8 transition-transform duration-300 hover:scale-105">
+                                <div class="flex items-start gap-4 mb-6">
+                                    <img src="<%= testimonial.avatarSrc %>" alt="<%= testimonial.name %>" class="h-12 w-12 rounded-full border-2 border-[#5fb6b1]">
+                                    <div class="flex-1">
+                                        <p class="font-bold text-gray-900 text-left"><%= testimonial.name %></p>
+                                        <p class="text-sm text-[#5fb6b1] font-medium text-left"><%= testimonial.niche %></p>
+                                    </div>
+                                    <div class="flex">
+                                        <% for(let i = 0; i < 5; i++) { %>
+                                        <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                        <% } %>
+                                    </div>
+                                </div>
+                                <blockquote class="text-gray-700 text-left leading-relaxed">
+                                    <%= testimonial.quote %>
+                                </blockquote>
+                            </div>
+                        </div>
+                        <% }); %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="bg-gray-50 py-16 lg:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    Common Questions
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Everything you need to know about your free setup
+                </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto space-y-4">
+                <% faqItems.forEach((item) => { %>
+                <div class="bg-white rounded-xl px-6 border border-gray-200">
+                    <button class="faq-question w-full font-semibold text-gray-900 text-left py-4 flex justify-between items-center">
+                        <%= item.question %>
+                        <i data-lucide="chevron-down" class="h-5 w-5 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer text-gray-600 pb-4 hidden">
+                        <%= item.answer %>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="bg-white py-16 lg:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="max-w-2xl mx-auto">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
+                        Ready to Transform Your Business?
+                    </h2>
+                    <p class="text-gray-600 mb-8 text-lg">
+                        Join the coaches who are already getting more clients on autopilot
+                    </p>
+                    <a href="/booking" class="group inline-flex items-center gap-3 px-8 py-6 rounded-xl bg-[#5fb6b1] text-white font-semibold text-base shadow-lg hover:shadow-xl hover:bg-[#53a5a0] transition-all duration-300">
+                        Start My Free Setup
+                        <i data-lucide="arrow-right" class="h-5 w-5 group-hover:translate-x-1.5 transition-transform"></i>
+                    </a>
+                    <p class="text-sm text-gray-500 mt-4">
+                        Limited spots available • No credit card required
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+// FAQ functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', function() {
+            const answer = this.nextElementSibling;
+            const icon = this.querySelector('i');
+            
+            // Toggle current answer
+            answer.classList.toggle('hidden');
+            icon.style.transform = answer.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+            
+            // Close other answers
+            faqQuestions.forEach(otherQuestion => {
+                if (otherQuestion !== question) {
+                    otherQuestion.nextElementSibling.classList.add('hidden');
+                    otherQuestion.querySelector('i').style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+    });
+});
+</script>
